@@ -4,6 +4,7 @@
 
 | PR | Title | State |
 |---|---|---|
+| [#1](https://github.com/choatej/KeyCarry/pull/1) | Save and apply key bindings | open |
 
 ## Kickoff notes for the next step
 
