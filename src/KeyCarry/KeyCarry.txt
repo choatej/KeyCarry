@@ -1,0 +1,11 @@
+## Title: KeyCarry
+## Description: Save your key bindings once and apply them to any character.
+# x-release-please-start-version
+## Version: 0.1.0
+# x-release-please-end
+## AddOnVersion: 100
+## APIVersion: 101051
+## SavedVariables: KeyCarryData
+
+Layout.lua
+KeyCarry.lua

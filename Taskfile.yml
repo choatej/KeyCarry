@@ -1,0 +1,87 @@
+version: "3"
+
+# Developer tasks. Requires: task, luajit, lua5.1, stylua, luacheck, uv (see docs/DEVELOPMENT.md).
+
+tasks:
+  default:
+    desc: List the available tasks
+    cmds:
+      - task --list
+    silent: true
+
+  setup:
+    desc: Check the development environment
+    cmds:
+      - tools/dev-setup.sh
+
+  deploy:
+    desc: Copy the add-on into the game's AddOns folder (task deploy -- --dry-run to preview)
+    cmds:
+      - tools/deploy.sh {{.CLI_ARGS}}
+
+  format:
+    desc: Format all Lua files
+    cmds:
+      - stylua .
+
+  format:check:
+    desc: Check Lua formatting without changing files
+    cmds:
+      - stylua --check .
+
+  lint:
+    desc: Lint all Lua files
+    cmds:
+      - luacheck .
+
+  test:
+    desc: Run the offline Lua tests (optionally filter by spec name, e.g. task test -- layout)
+    cmds:
+      - luajit tests/lua/run.lua {{.CLI_ARGS}}
+      - lua5.1 tests/lua/run.lua {{.CLI_ARGS}}
+
+  python:check:
+    desc: Python format check, lint, type check and tests (needs uv)
+    dir: tools
+    cmds:
+      - uv run black --check .
+      - uv run ruff check
+      - uv run pyrefly check
+      - uv run pytest
+
+  markdown:check:
+    desc: Lint Markdown and check links between files (needs Node and lychee)
+    cmds:
+      - npx --yes markdownlint-cli2@0.24.2 '**/*.md'
+      - lychee --no-progress '**/*.md'
+
+  hygiene:
+    desc: Repository hygiene (no personal data, manifests)
+    cmds:
+      - python3 tools/scripts/check_hygiene.py
+
+  hygiene:prs:
+    desc: Compare the plan's pull request rows with GitHub (needs a logged-in gh; not run in CI)
+    cmds:
+      - python3 tools/scripts/check_hygiene.py --prs
+
+  api:check:
+    desc: Check the add-on's game names against the API documentation (skips when it is not there)
+    cmds:
+      - python3 tools/scripts/check_api_names.py
+
+  package:
+    desc: Build the add-on zip into dist/
+    cmds:
+      - python3 tools/scripts/build_packages.py
+
+  check:
+    desc: Everything CI runs, except Markdown
+    cmds:
+      - task: format:check
+      - task: lint
+      - task: test
+      - task: python:check
+      - task: hygiene
+      - task: api:check
+      - task: package
