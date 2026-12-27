@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Guidance for Claude Code sessions in this repository. Read this first, then
-[docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md).
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md).
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) sets up a machine.
 
 ## What this is
@@ -11,7 +11,7 @@ machines. It follows the repository and workflow setup of the maintainer's ESOEx
 
 ## Where we are
 
-The repository is being set up. Nothing is released.
+The first version is written and tested offline, not yet checked in game. Nothing is released.
 Next step and its questions: "Kickoff notes" in the plan.
 
 ## Git workflow (strict)
@@ -30,11 +30,14 @@ Next step and its questions: "Kickoff notes" in the plan.
 task check            # everything CI runs, except Markdown
 task markdown:check   # markdownlint and the link check
 task format           # apply StyLua
+task deploy           # copy the add-on into the game (only when asked, or for an in-game check)
 ```
 
 ## Conventions
 
 - Lua targets ESO's Lua 5.1: no `goto`, no 5.2+ features, 4-space indent, 120 columns.
-- Run both LuaJIT and stock `lua5.1`.
+- Run both LuaJIT and stock `lua5.1`; `task test` does.
+- `src/KeyCarry/Layout.lua` makes no game calls and is unit tested. Anything that touches the
+  game needs an in-game check, described in the PR with the game version.
 - Real SavedVariables files and personal data never enter the repo.
 - Manifest folder name must equal the manifest file name.
