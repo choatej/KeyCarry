@@ -6,7 +6,7 @@
 |---|---|---|
 | [#2](https://github.com/choatej/KeyCarry/pull/2) | CI and repository checks | merged |
 | [#3](https://github.com/choatej/KeyCarry/pull/3) | Contributor docs and templates | merged |
-| [#4](https://github.com/choatej/KeyCarry/pull/4) | Save and apply key bindings | open |
+| [#4](https://github.com/choatej/KeyCarry/pull/4) | Save and apply key bindings | merged |
 | [#5](https://github.com/choatej/KeyCarry/pull/5) | Release workflows | open |
 
 ## Kickoff notes for the next step
