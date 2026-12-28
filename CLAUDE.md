@@ -12,7 +12,8 @@ machines. It follows the repository and workflow setup of the maintainer's ESOEx
 
 ## Where we are
 
-The first version is written and tested offline, not yet checked in game. Nothing is released.
+The first version works in game (applying one character's saved bindings to the others, 2026-12-27).
+Nothing is released.
 Next step and its questions: "Kickoff notes" in the plan.
 
 ## Git workflow (strict)

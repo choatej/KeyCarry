@@ -31,8 +31,13 @@ KeyCarryData = {
 Not used. It exists to store long strings and unsaveable values, and this data is small tables
 of numbers and short strings.
 
+## Checked in game
+
+2026-12-27: bindings saved on one character were applied to every other character on the account,
+each made to differ beforehand in different ways, and they then matched.
+
 ## To verify in game
 
-- The protected calls work from an add-on for every action.
-- Many calls at once do not get the client disconnected.
+- `/keycarry undo` puts the replaced bindings back.
+- Copying `SavedVariables/KeyCarry.lua` to another machine works.
 - Gamepad bindings survive a save and apply.

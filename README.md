@@ -3,7 +3,7 @@
 [![CI](https://github.com/choatej/KeyCarry/actions/workflows/ci.yml/badge.svg)](https://github.com/choatej/KeyCarry/actions/workflows/ci.yml)
 
 An Elder Scrolls Online add-on: save your key bindings once, apply them to any character, and
-carry them to another machine. It is in alpha and has not yet been checked in game.
+carry them to another machine. It is in alpha.
 
 ## Install
 
