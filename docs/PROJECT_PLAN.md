@@ -8,6 +8,7 @@
 | [#3](https://github.com/choatej/KeyCarry/pull/3) | Contributor docs and templates | merged |
 | [#4](https://github.com/choatej/KeyCarry/pull/4) | Save and apply key bindings | merged |
 | [#5](https://github.com/choatej/KeyCarry/pull/5) | Release workflows | merged |
+| [#6](https://github.com/choatej/KeyCarry/pull/6) | Record the in-game check | open |
 
 ## Kickoff notes for the next step
 
